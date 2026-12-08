@@ -8,7 +8,6 @@ AMBER_DARK = QColor("#BA7517")
 
 
 class ServoView(QWidget):
-    """Рисует сервопривод по центру и два фоторезистора по бокам."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
