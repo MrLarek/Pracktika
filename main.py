@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import math
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
 import sys
 import os
 import sqlite3
@@ -12,7 +16,10 @@ from ui_main_window import Ui_MainWindow
 SERIAL_PORT = None
 BAUD = 9600
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -23,15 +30,22 @@ class MainWindow(QMainWindow):
         self.arm = 0.0
         self.left = 50.0
         self.right = 50.0
+<<<<<<< HEAD
+=======
+        self.t = 0.0
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
         self.last_sent = None
         self.rx_buffer = ""
         self.ser = None
 
+<<<<<<< HEAD
         # Целевые случайные значения для симуляции (когда плата не подключена)
         self.sim_target_left = 50.0
         self.sim_target_right = 50.0
         self.sim_ticks = 0
 
+=======
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
         if SERIAL_PORT:
             import serial
             self.ser = serial.Serial(SERIAL_PORT, BAUD, timeout=0)
@@ -56,7 +70,10 @@ class MainWindow(QMainWindow):
             "mode TEXT NOT NULL)"
         )
         self.db.commit()
+<<<<<<< HEAD
 
+=======
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
         self.log_timer = QTimer(self)
         self.log_timer.timeout.connect(self.log_state)
         self.log_timer.start(10000)
@@ -81,6 +98,7 @@ class MainWindow(QMainWindow):
                 except ValueError:
                     pass
         else:
+<<<<<<< HEAD
             # Генерация случайных значений света каждые ~2 секунды (50 тиков по 40 мс)
             # с плавным переходом, чтобы интерфейс и трекер подстраивались под них
             self.sim_ticks += 1
@@ -91,6 +109,9 @@ class MainWindow(QMainWindow):
 
             self.left += (self.sim_target_left - self.left) * 0.08
             self.right += (self.sim_target_right - self.right) * 0.08
+=======
+            pass
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
 
     def tick(self):
         self.read_sensors()
@@ -102,6 +123,12 @@ class MainWindow(QMainWindow):
             self.ui.sliderAngle.setValue(round(90 + self.arm))
             self.ui.sliderAngle.blockSignals(False)
 
+<<<<<<< HEAD
+=======
+        self.ui.sliderLeft.setValue(round(self.left))
+        self.ui.sliderRight.setValue(round(self.right))
+
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
         mode = "Ручной режим" if self.manual else "Автоматический режим"
         self.ui.servoView.set_state(self.left, self.right, self.arm, mode)
 
@@ -111,10 +138,24 @@ class MainWindow(QMainWindow):
             self.last_sent = angle
 
     def log_state(self):
+<<<<<<< HEAD
         # Записываем текущие актуальные значения (будь то с платы или из симуляции)
         left, right = self.left, self.right
         angle = round(90 + self.arm)
         mode = "manual" if self.manual else "auto"
+=======
+        if self.ser is None:
+            # Плата не подключена: заполняем базу случайными значениями
+            left = random.uniform(0, 100)
+            right = random.uniform(0, 100)
+            arm = max(-80.0, min(80.0, (right - left) * 0.8))
+            angle = round(90 + arm)
+            mode = "auto"
+        else:
+            left, right = self.left, self.right
+            angle = round(90 + self.arm)
+            mode = "manual" if self.manual else "auto"
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
 
         self.db.execute(
             "INSERT INTO readings (ts, left_light, right_light, servo_angle, mode) "
@@ -133,9 +174,17 @@ class MainWindow(QMainWindow):
         self.db.close()
         super().closeEvent(event)
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     win = MainWindow()
     win.show()
     sys.exit(app.exec())
+<<<<<<< HEAD
+=======
+
+print("log_state вызван")
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4

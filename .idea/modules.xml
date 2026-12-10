@@ -2,7 +2,10 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+<<<<<<< HEAD
       <module fileurl="file://$PROJECT_DIR$/.idea/Pracktika-main.iml" filepath="$PROJECT_DIR$/.idea/Pracktika-main.iml" />
+=======
+>>>>>>> d9e859a9be2546662da9ed5318f2e0be592ed9b4
     </modules>
   </component>
 </project>
