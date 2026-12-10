@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>600</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string></string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="ServoView" name="servoView">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>1</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size><width>500</width><height>250</height></size>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QGridLayout" name="gridLight">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelLeft">
+        <property name="text"><string>Свет слева</string></property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="labelRight">
+        <property name="text"><string>Свет справа</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QSlider" name="sliderLeft">
+        <property name="enabled"><bool>false</bool></property>
+        <property name="maximum"><number>100</number></property>
+        <property name="value"><number>50</number></property>
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSlider" name="sliderRight">
+        <property name="enabled"><bool>false</bool></property>
+        <property name="maximum"><number>100</number></property>
+        <property name="value"><number>50</number></property>
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="labelAngle">
+      <property name="text"><string>Угол сервопривода</string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QSlider" name="sliderAngle">
+      <property name="enabled"><bool>false</bool></property>
+      <property name="minimum"><number>10</number></property>
+      <property name="maximum"><number>170</number></property>
+      <property name="value"><number>90</number></property>
+      <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="Line" name="line">
+      <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayoutMode">
+      <item>
+       <spacer name="spacerLeft">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelAuto">
+        <property name="text"><string>Автоматический</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSlider" name="sliderMode">
+        <property name="minimumSize"><size><width>52</width><height>0</height></size></property>
+        <property name="maximumSize"><size><width>52</width><height>16777215</height></size></property>
+        <property name="maximum"><number>1</number></property>
+        <property name="pageStep"><number>1</number></property>
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelManual">
+        <property name="text"><string>Ручной</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerRight">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ServoView</class>
+   <extends>QWidget</extends>
+   <header>servo_view.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
